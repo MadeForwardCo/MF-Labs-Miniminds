@@ -1,0 +1,26 @@
+[package]
+name = "miniminds"
+version = "1.0.0"
+edition = "2021"
+description = "MF Labs – Miniminds: the MF Labs Console. Spark orchestration, Minimind specialists, Spaces, custom app connectors and iFrame embeds. Single-binary Rust webapp (Axum + Leptos SSR + SQLite)."
+license = "Apache-2.0"
+
+[lib]
+name = "miniminds"
+path = "src/lib.rs"
+
+[[bin]]
+name = "miniminds"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time"] }
+leptos = { version = "0.7", features = ["ssr"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+
+[profile.release]
+opt-level = 2

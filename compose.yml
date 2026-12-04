@@ -1,0 +1,38 @@
+# MF Labs – Miniminds — Compose stack.
+# Works identically with Docker Compose and Kiri (Kiri speaks the Docker
+# Engine API):  docker --context kiri compose up -d
+#
+# The example FastAPI wrapper is an OPTIONAL second service behind the
+# "wrapper" profile — the core runs fine without it:
+#   docker --context kiri compose --profile wrapper up -d
+
+services:
+  miniminds:
+    build: .
+    image: mf-labs-miniminds:latest
+    container_name: mf-labs-miniminds
+    ports:
+      - "8090:8090"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8090"
+      DATA_DIR: /data
+      # Optional: point Spark at an OpenAI-compatible model endpoint.
+      # Leave unset for the (clearly labelled) offline stub responder.
+      MODEL_API_URL: "${MODEL_API_URL:-}"
+      MODEL_NAME: "${MODEL_NAME:-spark-local}"
+    volumes:
+      - miniminds-data:/data
+    restart: unless-stopped
+
+  wrapper:
+    profiles: ["wrapper"]
+    build: ./wrappers/example-wrapper
+    image: mf-labs-example-wrapper:latest
+    container_name: mf-labs-example-wrapper
+    ports:
+      - "8091:8091"
+    restart: unless-stopped
+
+volumes:
+  miniminds-data:
